@@ -1,0 +1,180 @@
+body{
+    background-image: url(images/icon.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+section{
+    background-color: grey;
+    position: sticky;
+    text-align: center;
+    padding: 10px;
+    border-radius: 2em;
+}
+#Text{
+    color: beige;
+    text-decoration: wavy;
+    text-shadow: 2px 3px 3px;
+}
+.nav-item{
+    text-align: center;
+    text-decoration: none;
+    background-color: bisque;
+    opacity: 0.4;
+    padding: 5px 10px;
+    border-radius: 1em;
+
+}
+#nav1{
+    text-decoration: none;
+    background-color: bisque;
+    color: black;
+    padding-left: 50px;
+    
+}
+
+#nav1:hover{
+    background-color: grey;
+    border-radius: 1em;
+    color: black;
+}
+#nav1:active{
+    background-color: aliceblue;
+}
+h1{
+    color: beige;
+    font-style: italic;
+}
+#Memories{
+    border-radius: 1em;
+    size: 1200px;
+}
+#video1{
+    width: 200px;
+    height: 200px;
+    size: 200px;
+    border-radius: 10em;
+    
+}
+#video1:hover{
+    height: 400px;
+    cursor: grabbing;
+}
+#video2{
+    width: 200px;
+    height: 200px;
+    size: 200px;
+    border-radius: 10em;
+}
+#video2:hover{
+    height: 400px;
+    cursor: grabbing;
+}
+#video3{
+    width: 200px;
+    height: 200px;
+    size: 200px;
+    border-radius: 10em;
+}
+#video3:hover{
+    height: 400px;
+    cursor: grabbing;
+}
+#video4{
+    width: 200px;
+    height: 200px;
+    size: 200px;
+    border-radius: 10em;
+    
+}
+#video4:hover{
+    height: 400px;
+    cursor: grabbing;
+}
+.orbit {
+    position: relative;
+    width: min(90vw, 400px);
+    aspect-ratio: 1;
+    margin: 30px auto;
+}
+
+.birthday-countdown {
+    position: relative;
+    width: min(90vw, 500px);
+    margin: 30px auto 10px;
+    padding: 18px 20px;
+    text-align: center;
+    background: rgba(255, 228, 196, 0.78);
+    border-radius: 1.25em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.countdown-title,
+.countdown-date {
+    margin: 0;
+    color: #2d2d2d;
+}
+
+.countdown-title {
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-weight: 700;
+}
+
+.countdown-date {
+    margin-top: 4px;
+    font-size: 0.95rem;
+}
+
+.countdown-timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.countdown-timer div {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 4px;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 12px;
+}
+
+.countdown-timer strong {
+    color: #8b4560;
+    font-size: clamp(1.35rem, 6vw, 2.25rem);
+    line-height: 1;
+}
+
+.countdown-timer span {
+    margin-top: 6px;
+    color: #4a4a4a;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.orbit-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 64px;
+    height: 64px;
+}
+
+.orbit-item img,
+.orbit-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.orbit-item.is-playing {
+    width: min(72vw, 240px);
+    height: min(72vw, 240px);
+    z-index: 2;
+}
+
+.orbit-item.is-playing video {
+    border-radius: 12px;
+    object-fit: contain;
+    background: #000;
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+    <Head>
+        <title>Gallery</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="images/icon.jpg">
+    </Head>
+    <body>
+    
+    <head>
+        <title>Amilile Maqegu</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="images/icon.jpg">
+    </head>
+    <body>
+        <header>
+            <section>
+                <a>
+                    <audio controls autoplay hidden><source src="music/Ruth B. - Dandelions (Lyrics).mp3"></audio>
+                    <h1 id="Text">Happy birthday <br> My Love</h1>
+                </a>
+            </section>
+        </header>
+        <br>
+        <nav class="nav-item">
+            <a href="index.html" id="nav1" >Home</a>
+            <a href="Gallery.html" id="nav1" >Gallery</a>
+            
+        </nav>
+        <main>
+  <section class="birthday-countdown" aria-label="Countdown to 29 November 2027">
+    <p class="countdown-title">Countdown to our next birthday</p>
+    <p class="countdown-date">29 November 2027</p>
+    <div class="countdown-timer">
+      <div><strong id="countdown-days">0</strong><span>Days</span></div>
+      <div><strong id="countdown-hours">0</strong><span>Hours</span></div>
+      <div><strong id="countdown-minutes">0</strong><span>Minutes</span></div>
+      <div><strong id="countdown-seconds">0</strong><span>Seconds</span></div>
+    </div>
+  </section>
+  <div id="orbit" class="orbit" aria-label="Rotating photo and video gallery"></div>
+</main>
+
+<script>
+  const birthday = new Date(2027, 10, 29, 0, 0, 0);
+
+  function updateCountdown() {
+    const remaining = Math.max(0, birthday.getTime() - Date.now());
+    const seconds = Math.floor(remaining / 1000);
+
+    document.querySelector("#countdown-days").textContent = Math.floor(seconds / 86400);
+    document.querySelector("#countdown-hours").textContent = Math.floor(seconds % 86400 / 3600);
+    document.querySelector("#countdown-minutes").textContent = Math.floor(seconds % 3600 / 60);
+    document.querySelector("#countdown-seconds").textContent = seconds % 60;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  const media = [
+    ...["IMG-20251222-WA0025.jpg", "IMG-20260114-WA0080(1).jpg",
+      "IMG-20260114-WA0080.jpg", "IMG-20260114-WA0107.jpg",
+      "IMG-20260531-WA0047.jpg", "IMG-20260611-WA0020.jpg",
+      "IMG-20260709-WA0064.jpg", "IMG-20260823-WA0005.jpg",
+      "IMG-20260823-WA0009.jpg"].map(src => ({ src: `images/${src}`, type: "img" })),
+    ...["Memories1.mp4", "Memories2.mp4", "Memory3.mp4",
+      "Memories4.mp4"].map(src => ({ src: `videos/${src}`, type: "video" }))
+  ];
+
+  const orbit = document.querySelector("#orbit");
+  const items = media.map(({ src, type }) => {
+    const item = document.createElement("div");
+    item.className = "orbit-item";
+    const element = document.createElement(type);
+    element.src = src;
+    if (type === "video") {
+      element.controls = true;
+      element.muted = false;
+      element.playsInline = true;
+    } else {
+      element.alt = "Gallery photo";
+    }
+    item.append(element);
+    orbit.append(item);
+    return item;
+  });
+
+  let angle = 0;
+  let activeVideo = null;
+
+  items.forEach(item => {
+    const video = item.querySelector("video");
+    if (!video) return;
+
+    video.addEventListener("play", () => {
+      if (activeVideo && activeVideo !== video) activeVideo.pause();
+      activeVideo = video;
+      item.classList.add("is-playing");
+    });
+
+    const resumeOrbit = () => {
+      if (activeVideo === video) activeVideo = null;
+      item.classList.remove("is-playing");
+    };
+
+    video.addEventListener("pause", resumeOrbit);
+    video.addEventListener("ended", resumeOrbit);
+  });
+
+  function animate() {
+    const radius = orbit.clientWidth * 0.43;
+
+    items.forEach((item, index) => {
+      const a = angle + index * 2 * Math.PI / items.length;
+      item.style.transform =
+        `translate(-50%, -50%) translate(${Math.cos(a) * radius}px, ${Math.sin(a) * radius}px)`;
+    });
+
+    if (!activeVideo) angle += 0.003;
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+    </body>
+</html>
